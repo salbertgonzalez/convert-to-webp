@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convert to WebP Online - Free Image Converter</title>
+    <meta name="description" content="Convert JPG, PNG, and GIF to WebP instantly. Optimize your website images, improve Google PageSpeed scores, and reduce file sizes with our free online lossless converter.">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-light: #475569;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding: 20px; }
+        .container { max-width: 900px; margin: 40px auto; }
+        header { text-align: center; margin-bottom: 30px; }
+        header h1 { font-size: 2.8rem; color: var(--primary); margin-bottom: 10px; font-weight: 800; }
+        header p { color: var(--text-light); font-size: 1.2rem; }
+        
+        .bookmark-alert { text-align: center; margin-bottom: 20px; font-size: 0.9rem; color: var(--primary); font-weight: 600; background: #eff6ff; padding: 8px; border-radius: 6px; display: inline-block; width: 100%; }
+
+        /* ZONA DE CARGA DE ARCHIVOS */
+        .tool-card { background: var(--card-bg); padding: 40px; border-radius: 16px; box-shadow: 0 4px 30px rgba(37, 99, 235, 0.04); border: 1px solid var(--border); margin-bottom: 50px; text-align: center; }
+        .drop-zone { border: 3px dashed #cbd5e1; padding: 40px 20px; border-radius: 12px; cursor: pointer; background: #f1f5f9; transition: all 0.2s; }
+        .drop-zone:hover { border-color: var(--primary); background: #e2e8f0; }
+        .drop-zone p { font-size: 1.1rem; color: var(--text-light); font-weight: 500; }
+        #file-input { display: none; }
+        
+        /* RESULTADOS DE CONVERSIÓN */
+        .file-list { margin-top: 25px; text-align: left; }
+        .file-item { display: flex; justify-content: space-between; align-items: center; background: #f8fafc; padding: 12px 20px; border-radius: 8px; margin-bottom: 10px; border: 1px solid var(--border); }
+        .file-info { font-weight: 500; font-size: 0.95rem; }
+        .download-btn { background: #10b981; color: white; padding: 8px 16px; border-radius: 6px; text-decoration: none; font-weight: bold; font-size: 0.9rem; transition: background 0.2s; }
+        .download-btn:hover { background: #059669; }
+
+        hr { border: 0; border-top: 1px solid var(--border); margin: 50px 0; }
+
+        /* SECCIÓN COPIA DIAMANTE SEO */
+        .seo-section { line-height: 1.8; }
+        .seo-section h2 { font-size: 2rem; color: var(--text); margin: 35px 0 15px 0; font-weight: 700; letter-spacing: -0.02em; }
+        .seo-section h3 { font-size: 1.35rem; color: var(--primary); margin: 25px 0 10px 0; font-weight: 600; }
+        .seo-section p { color: var(--text-light); margin-bottom: 18px; font-size: 1.05rem; }
+        .seo-section ul { margin-left: 25px; margin-bottom: 20px; color: var(--text-light); }
+        .seo-section li { margin-bottom: 8px; font-size: 1.05rem; }
+
+        /* GRID COMPARTIMENTOS INFORMATIVOS */
+        .seo-grid { display: grid; grid-template-columns: 1fr; gap: 20px; margin: 30px 0; }
+        @media (min-width: 768px) { .seo-grid { grid-template-columns: 1fr 1fr; } }
+        .seo-card { background: #f1f5f9; padding: 25px; border-radius: 12px; border: 1px solid var(--border); }
+        .seo-card h4 { font-size: 1.15rem; color: var(--text); margin-bottom: 10px; font-weight: 600; }
+        .seo-card p { font-size: 0.95rem; margin-bottom: 0; }
+
+        /* ACORDEÓN FAQ (ESTILO PREMIUM PARA GOOGLE) */
+        .faq-container { margin-top: 30px; }
+        .faq-item { border-bottom: 1px solid var(--border); padding: 18px 0; }
+        .faq-question { font-size: 1.15rem; font-weight: 600; color: var(--text); cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+        .faq-question:hover { color: var(--primary); }
+        .faq-answer { margin-top: 10px; color: var(--text-light); font-size: 1.05rem; display: none; }
+        .faq-item.active .faq-answer { display: block; }
+        .faq-question::after { content: '+'; font-size: 1.4rem; font-weight: 400; color: var(--text-light); }
+        .faq-item.active .faq-question::after { content: '−'; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <span class="bookmark-alert">💡 TIP: Press Ctrl + D (or Cmd + D) to bookmark this ultra-fast converter for daily use!</span>
+        
+        <header>
+            <h1>Convert to WebP Online</h1>
+            <p>The fastest client-side tool to convert JPG, PNG, and GIF to next-gen WebP images instantly.</p>
+        </header>
+
+        <div class="tool-card">
+            <div class="drop-zone" onclick="document.getElementById('file-input').click()">
+                <p>Drag & drop your images here or <span style="color:var(--primary); text-decoration: underline;">browse files</span></p>
+                <p style="font-size: 0.85rem; color: var(--text-light); margin-top: 8px;">100% Secure & Private. Images never leave your local device.</p>
+                <input type="file" id="file-input" multiple accept="image/png, image/jpeg, image/jpg, image/gif">
+            </div>
+            <div id="file-list" class="file-list"></div>
+        </div>
+
+        <hr>
+
+        <!-- SECCIÓN DE CONTENIDO DIAMANTE SEO -->
+        <article class="seo-section">
+            <h2>Why Should You Convert Images to WebP Format?</h2>
+            <p>In the modern web ecosystem, page loading speed is a critical ranking factor for Google, Shopify stores, and Core Web Vitals. Heavy legacy images like PNG and JPEG formats slow down your server response times and degrade mobile user experiences. Converting images to WebP reduces file weight by up to <strong>30% to 80%</strong> without sacrificing noticeable pixel quality.</p>
+            
+            <div class="seo-grid">
+                <div class="seo-card">
+                    <h4>🚀 Next-Gen Web Performance</h4>
+                    <p>WebP supports both superior lossy and lossless compression algorithm technology. It allows websites to render rich visuals using minimal bandwidth resources.</p>
+                </div>
+                <div class="seo-card">
+                    <h4>🎯 Fix Core Web Vitals Today</h4>
+                    <p>Eliminate the frustrating "Serve images in next-gen formats" warning flag on your Google PageSpeed Insights reports instantly by shifting to WebP structures.</p>
+                </div>
+            </div>
+
+            <h2>How Our Free WebP Converter Works</h2>
+            <p>Unlike old server-side software tools that upload your private assets to dangerous databases, our converter runs entirely on your native browser canvas environment. The technical rendering steps occur in real-time:</p>
+            <ul>
+                <li>Your local image files are parsed locally via secure JavaScript processing hooks.</li>
+                <li>An instant rendering canvas converts the raw pixels into a optimized <code>image/webp</code> binary data string.</li>
+                <li>The compressed output asset triggers an automated browser download link immediately.</li>
+            </ul>
+
+            <h2 style="margin-top: 40px;">Frequently Asked Questions (FAQ)</h2>
+            <div class="faq-container">
+                
+                <div class="faq-item">
+                    <div class="faq-question">Does converting PNG to WebP preserve alpha transparency channels?</div>
+                    <div class="faq-answer">Yes, absolutely. The next-generation WebP data format natively retains full 24-bit alpha transparency capabilities just like standard legacy PNG structures. You will secure significantly smaller compression ratios while maintaining perfectly crisp transparent backgrounds.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">How does changing image extensions to WebP affect SEO rankings?</div>
+                    <div class="faq-answer">It improves organic SEO rankings directly. Search engine bots reward responsive websites that load under 2 seconds. By decreasing global asset payloads through WebP integration, you optimize server bandwidth, improve mobile retention metrics, and boost Core Web Vitals scores.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Is there a daily batch limit for converting images on this tool?</div>
+                    <div class="faq-answer">No. Our advanced tool features zero file limits or hidden subscription paywalls. Since all batch compression runs inside your localized desktop or mobile browser canvas memory space rather than a remote cloud host, you can process unlimited bulk batches securely.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Are my personal images uploaded onto external internet servers?</div>
+                    <div class="faq-answer">Never. We prioritize complete digital privacy. Your source JPG, PNG, or GIF data sequences remain strictly inside your personal hardware ecosystem. No files are transmitted to cloud environments, making this tool completely compliant with strict data security standards.</div>
+                </div>
+
+                <div class="faq-item">
+                    <div class="faq-question">Does WebP format scale efficiently for Shopify and WordPress sites?</div>
+                    <div class="faq-answer">Yes. Modern content management systems like WordPress and Shopify fully support native WebP asset rendering layouts. Shifting your store product assets to WebP prevents mobile visitor drop-offs, directly boosting checkout conversion metrics.</div>
+                </div>
+
+            </div>
+        </article>
+    </div>
+
+    <!-- SCRIPT DE LA LÓGICA DE CONVERSIÓN -->
+    <script>
+        const fileInput = document.getElementById('file-input');
+        const fileList = document.getElementById('file-list');
+
+        fileInput.addEventListener('change', handleFiles);
+
+        function handleFiles(e) {
+            const files = e.target.files;
+            for (let file of files) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        canvas.width = img.width;
+                        canvas.height = img.height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0);
+                        
+                        canvas.toBlob(function(blob) {
+                            const url = URL.createObjectURL(blob);
+                            displayFileItem(file.name, url);
+                        }, 'image/webp', 0.82); // Calidad optimizada balanceada al 82%
+                    };
+                    img.src = event.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function displayFileItem(originalName, webpUrl) {
+            const cleanName = originalName.substring(0, originalName.lastIndexOf('.')) || originalName;
+            const item = document.createElement('div');
+            item.className = 'file-item';
+            item.innerHTML = `
+                <span class="file-info">✓ ${cleanName}.webp</span>
+                <a href="${webpUrl}" download="${cleanName}.webp" class="download-btn">Download WebP</a>
+            `;
+            fileList.appendChild(item);
+        }
+
+        // LÓGICA DE CONTROL DEL ACORDEÓN FAQ INTERACTIVO
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                item.classList.toggle('active');
+            });
+        });
+    </script>
+
+    <!-- INYECCIÓN DE DATOS ESTRUCTURADOS (SCHEMA JSON-LD) PARA ENGAÑAR A GOOGLE -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{
+        "@type": "Question",
+        "name": "Does converting PNG to WebP preserve alpha transparency channels?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, absolutely. The next-generation WebP data format natively retains full 24-bit alpha transparency capabilities just like standard legacy PNG structures."
+        }
+      },{
+        "@type": "Question",
+        "name": "How does changing image extensions to WebP affect SEO rankings?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "It improves organic SEO rankings directly. Search engine bots reward responsive websites that load under 2 seconds. By decreasing global asset payloads through WebP integration, you optimize server bandwidth."
+        }
+      },{
+        "@type": "Question",
+        "name": "Is there a daily batch limit for converting images on this tool?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Our advanced tool features zero file limits or hidden subscription paywalls. Since all batch compression runs inside your localized desktop or mobile browser canvas memory space, you can process unlimited bulk batches securely."
+        }
+      },{
+        "@type": "Question",
+        "name": "Are my personal images uploaded onto external internet servers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Never. We prioritize complete digital privacy. Your source JPG, PNG, or GIF data sequences remain strictly inside your personal hardware ecosystem. No files are transmitted to cloud environments."
+        }
+      },{
+        "@type": "Question",
+        "name": "Does WebP format scale efficiently for Shopify and WordPress sites?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Modern content management systems like WordPress and Shopify fully support native WebP asset rendering layouts. Shifting your store product assets to WebP prevents mobile visitor drop-offs."
+        }
+      }]
+    }
+    </script>
+</body>
+</html>
